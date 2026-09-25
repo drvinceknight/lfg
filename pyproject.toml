@@ -1,0 +1,18 @@
+[project]
+name = "lean-for-game-theorists"
+version = "0.1.0"
+description = "Notes on the Lean theorem prover, written for game theorists"
+requires-python = ">=3.11"
+license = "MIT"
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "zensical>=0.0.11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

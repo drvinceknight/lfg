@@ -1,0 +1,60 @@
+[project]
+site_name = "Lean for Game Theorists"
+site_url = "https://drvinceknight.github.io/lean/"
+repo_url = "https://github.com/drvinceknight/lean"
+repo_name = "drvinceknight/lean"
+docs_dir = "docs"
+extra_javascript = [
+    "javascripts/mathjax.js",
+    "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+]
+
+nav = [
+    "index.md",
+    { "Tutorial" = [
+        "tutorial/index.md",
+        "tutorial/01-getting-lean-to-talk-back.md",
+        "tutorial/02-a-game-as-a-lean-object.md",
+        "tutorial/03-the-first-proof.md",
+        "tutorial/04-quantifiers.md",
+        "tutorial/05-two-definitions.md",
+        "tutorial/06-the-capstone.md",
+    ] },
+    { "How-to guides" = [
+        "how-to/index.md",
+        "how-to/neovim.md",
+        "how-to/vscode.md",
+        "how-to/goal-without-infoview.md",
+        "how-to/encode-a-game.md",
+        "how-to/write-a-definition.md",
+        "how-to/prove-an-inequality.md",
+        "how-to/prove-for-every-strategy.md",
+        "how-to/split-into-cases.md",
+        "how-to/use-a-hypothesis.md",
+        "how-to/find-a-lemma.md",
+        "how-to/read-an-error.md",
+        "how-to/mixed-payoff.md",
+        "how-to/hawk-dove-ess.md",
+    ] },
+    { "Reference" = [
+        "reference/index.md",
+        "reference/tactics.md",
+        "reference/symbols.md",
+    ] },
+    { "Explanation" = [
+        "explanation/index.md",
+        "explanation/lean-and-mathlib.md",
+        "explanation/origins.md",
+        "explanation/computation.md",
+        "explanation/definitions.md",
+        "explanation/nash-existence.md",
+    ] },
+]
+
+[project.theme]
+variant = "modern"
+logo = "assets/logo.svg"
+favicon = "assets/favicon.svg"
+features = ["navigation.indexes"]
+
+[plugins.search]

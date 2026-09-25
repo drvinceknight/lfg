@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lean for Game Theorists">
+  <title>Lean for Game Theorists</title>
+  <g fill="none" stroke="#0072B2" stroke-width="5">
+    <rect x="4.5" y="4.5" width="25" height="25" rx="5"/>
+    <rect x="34.5" y="4.5" width="25" height="25" rx="5"/>
+    <rect x="4.5" y="34.5" width="25" height="25" rx="5"/>
+  </g>
+  <rect x="34" y="34" width="28" height="28" rx="6" fill="#D55E00"/>
+  <path d="M41.5 40.5v15M41.5 48h13" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+</svg>
