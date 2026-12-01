@@ -19,6 +19,14 @@ nav = [
         "tutorial/04-quantifiers.md",
         "tutorial/05-two-definitions.md",
         "tutorial/06-the-capstone.md",
+        { "Press and Dyson" = [
+            "tutorial/press-dyson/index.md",
+            "tutorial/press-dyson/01-memory-one-strategies.md",
+            "tutorial/press-dyson/02-the-game-as-a-markov-chain.md",
+            "tutorial/press-dyson/03-akins-lemma.md",
+            "tutorial/press-dyson/04-extortion.md",
+            "tutorial/press-dyson/05-a-converse-that-fails.md",
+        ] },
     ] },
     { "How-to guides" = [
         "how-to/index.md",
@@ -48,6 +56,7 @@ nav = [
         "explanation/computation.md",
         "explanation/definitions.md",
         "explanation/nash-existence.md",
+        "explanation/ai-assistants.md",
     ] },
 ]
 

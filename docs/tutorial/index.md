@@ -1,10 +1,11 @@
 # Tutorial
 
-This is the guided path. It runs from an empty directory to a proved theorem,
-and it is meant to be followed in order, typing along the way. Nothing here is
-optional, and nothing here asks the reader to make a choice.
+The tutorial is two guided paths, each meant to be followed in order, typing
+along the way. The first runs from an empty directory to a proved theorem.
+Nothing in it is optional, and nothing in it asks the reader to make a choice.
+The second is optional and builds on the first.
 
-The path is six chapters.
+The first path is six chapters.
 
 1. [A first conversation with Lean](01-getting-lean-to-talk-back.md). Installing
    the toolchain and confirming that Lean responds.
@@ -21,3 +22,11 @@ The path is six chapters.
 
 By the end we will have met roughly ten tactics. That is a small fraction of
 Lean, and it is enough to state and prove a real theorem.
+
+## A second path
+
+[Press and Dyson](press-dyson/index.md) continues from the capstone into the
+iterated Prisoner's Dilemma. Over five chapters it formalises memory-one
+strategies, Akin's lemma and Press and Dyson's zero-determinant theorem, proves
+that their extortionate strategy extorts every opponent, and shows that the
+naive converse of the theorem is false.

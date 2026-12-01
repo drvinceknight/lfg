@@ -3,6 +3,10 @@
 Every tactic used in these notes, including the how-to guides, with what it does, where it first appears and
 which library provides it. Each example is taken from a file that compiles. The
 table gives the overview; the sections below give the detail in the same order.
+"First used" follows the first tutorial path and then the how-to guides. The
+[Press and Dyson](../tutorial/press-dyson/index.md) path also introduces
+`refine`, `simp only` and `linarith` in its own chapters 2, 3 and 5, and
+`linear_combination`, which appears nowhere else.
 
 | Tactic          | Does                                              | First used                                          | From    |
 | --------------- | ------------------------------------------------- | --------------------------------------------------- | ------- |
@@ -35,6 +39,7 @@ table gives the overview; the sections below give the detail in the same order.
 | `ring`          | proves equations that hold by algebra alone       | [how-to](../how-to/hawk-dove-ess.md)                | Mathlib |
 | `ext`           | proves two functions or strategies equal pointwise | [how-to](../how-to/hawk-dove-ess.md)               | Lean    |
 | `show`          | restates the goal in an equivalent form           | [how-to](../how-to/hawk-dove-ess.md)                | Lean    |
+| `linear_combination` | proves an equation as a combination of hypotheses | [Press and Dyson 3](../tutorial/press-dyson/03-akins-lemma.md) | Mathlib |
 
 ## norm_num
 
@@ -284,3 +289,16 @@ in the form a following tactic expects.
 `refine e` closes the goal with a term `e` that may contain holes written `?_`.
 Each hole becomes a new goal. Above, the first half of a conjunction is
 supplied at once and the second is left to prove.
+
+## linear_combination
+
+Proves an equation by naming the combination of hypotheses it follows from.
+`linear_combination e₁ + c * e₂` subtracts that combination of the equations
+`e₁` and `e₂` from the goal and asks `ring` to check that nothing is left. The
+coefficients may be any expressions. When they are wrong it reports
+`ring failed` and shows the remainder, which points to the right ones.
+
+```lean4
+  simp only [next, transition, prob, Prod.swap_prod_mk] at now_cc now_cd
+  linear_combination now_cc + now_cd
+```

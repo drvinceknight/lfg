@@ -38,10 +38,18 @@ These name types of numbers.
 | ------ | ---- | --------------------------------- | ------------------------------------------------ |
 | `ℝ`    | `\R` | the real numbers, from Mathlib    | [1](../tutorial/01-getting-lean-to-talk-back.md) |
 | `ℕ`    | `\N` | the natural numbers, from Lean    | [explanation](../explanation/computation.md)     |
+| `×`    | `\x` | pairs: `A × B` is the type of pairs `(a, b)` | [Press and Dyson 1](../tutorial/press-dyson/01-memory-one-strategies.md) |
 
 The symbol `∑`, typed `\sum`, is a finite sum, as in `∑ first, f first`, the
 sum of `f` over every value of `first`. It is first used in [Define expected
 payoffs for mixed strategies](../how-to/mixed-payoff.md).
+
+## Greek letters
+
+Greek letters are ordinary names in Lean, typed with a backslash and the start
+of the letter's name: `\a` for `α`, `\b` for `β`, `\g` for `γ`, `\e` for `ε`
+and `\chi` for `χ`. The [Press and Dyson](../tutorial/press-dyson/index.md)
+path uses `α`, `β` and `γ` for the coefficients of a zero-determinant strategy.
 
 ## Proof structure
 

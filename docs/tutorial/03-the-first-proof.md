@@ -81,7 +81,7 @@ written out. Here it is passed `[payoff]`, and the brackets matter. Without
 them:
 
 ```
-⊢ payoff cooperate defect < payoff defect defect
+⊢ payoff defect cooperate = 5
 ```
 
 is where `norm_num` stops, having made no progress at all. There is no
@@ -89,7 +89,7 @@ arithmetic visible to it. The goal mentions `payoff`, which as far as the
 tactic is concerned is an opaque name.
 
 Writing `norm_num [payoff]` tells the tactic that it may also unfold the
-definition of `payoff`. It then sees `0 < 1`, which it disposes of
+definition of `payoff`. It then sees `5 = 5`, which it disposes of
 immediately. Passing definitions and lemmas in brackets like this is how most
 Lean tactics are steered, and forgetting to do it is the most common reason a
 tactic that ought to work does not.

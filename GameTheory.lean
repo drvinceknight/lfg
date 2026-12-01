@@ -5,6 +5,11 @@ import GameTheory.Dominance
 import GameTheory.Tracing
 import GameTheory.Equilibria
 import GameTheory.Capstone
+import GameTheory.PressDyson.Strategies
+import GameTheory.PressDyson.Chain
+import GameTheory.PressDyson.Akin
+import GameTheory.PressDyson.ZeroDeterminant
+import GameTheory.PressDyson.Converse
 import GameTheory.Definitions
 import GameTheory.HowTo.NewGames
 import GameTheory.HowTo.NewDefinitions
@@ -14,3 +19,4 @@ import GameTheory.HowTo.Hypotheses
 import GameTheory.HowTo.MixedPayoff
 import GameTheory.HowTo.HawkDove
 import GameTheory.Computation
+import GameTheory.Assistants

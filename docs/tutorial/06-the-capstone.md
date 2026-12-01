@@ -191,6 +191,10 @@ of Lean, and it was enough to state and prove a real theorem.
 
 ## Where next
 
+The guided path continues with [Press and Dyson](press-dyson/index.md), which
+moves from one-shot games to the iterated Prisoner's Dilemma and proves that
+a memory-one strategy can extort every opponent.
+
 The theorem holds for any type of strategies, and that includes mixed ones.
 Taking `Strategy` to be the probability simplex and `payoffs` to be the
 expected payoff, the result applies unchanged; the work lies in defining those

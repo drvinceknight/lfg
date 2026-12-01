@@ -5,6 +5,8 @@
 Notes on the Lean theorem prover, written for readers who already know game
 theory and have never written a line of Lean. The destination is a single
 theorem: an evolutionarily stable strategy is a symmetric Nash equilibrium.
+A second guided path then formalises Press and Dyson's zero-determinant
+strategies for the iterated Prisoner's Dilemma.
 
 The notes are published at <https://drvinceknight.github.io/lean/>. They follow
 the [Diátaxis](https://diataxis.fr) split and live in `docs/`.

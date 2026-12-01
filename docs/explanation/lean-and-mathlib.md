@@ -109,8 +109,9 @@ numbers](computation.md) explains. It is also not an automatic theorem prover,
 although tactics automate a great deal.
 
 It is easy to overestimate how much of the tutorial depends on Mathlib. We
-checked each tactic by compiling it in a file with no imports at all, and all
-but one ship with Lean:
+checked each tactic by compiling it in a file with no imports at all. In the
+first path all but one ship with Lean, and the second path adds three from
+Mathlib, all of them for algebra over the reals:
 
 | Used in the tutorial                                          | Provided by |
 | ------------------------------------------------------------- | ----------- |
@@ -119,6 +120,8 @@ but one ship with Lean:
 | `rfl`, `inductive`, `def`, `theorem`, `#check`, `#eval`       | Lean        |
 | `norm_num`                                                    | Mathlib     |
 | `ℝ`, `le_of_lt`, `le_of_eq`                                   | Mathlib     |
+| `refine`, `obtain`, `rintro`, `simp only` (second path)        | Lean        |
+| `linear_combination`, `ring`, `linarith` (second path)        | Mathlib     |
 
 The dependence on Mathlib in these notes is therefore mostly about the real
 numbers, not about proving.
