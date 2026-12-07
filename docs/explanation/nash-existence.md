@@ -7,12 +7,12 @@ why the answer makes it a poor destination for a first encounter with Lean.
 
 ## What the capstone did not need
 
-The theorem of chapter 6 holds for any type of strategies and any payoff
-function, because its proof uses nothing but the two definitions and the fact
-that a strict inequality or an equality implies a weak one. That generality is
-also a limitation. It says that stable strategies are equilibria, but it says
-nothing about whether any equilibrium exists, and existence is where the
-mathematics becomes heavy.
+The theorem of [chapter 6](../tutorial/prisoners-dilemma/06-the-capstone.md) holds
+for any type of strategies and any payoff function, because its proof uses nothing
+but the definitions of dominance and of Nash equilibrium. That generality is also a
+limitation. It says that a dominant strategy is an equilibrium, but most games have
+no dominant strategy, and it says nothing about whether any equilibrium exists.
+Existence is where the mathematics becomes heavy.
 
 ## The ingredients
 
@@ -137,9 +137,8 @@ proofs](definitions.md) at a larger scale: a general statement serves more
 users, while a specialised one follows the argument the reader already has in
 mind.
 
-The sizes are instructive either way. Both routes run to thousands of lines,
-almost all of them before a game is mentioned. The capstone of these notes is
-six.
+Both routes run to thousands of lines, almost all of them before a game is
+mentioned. Each proof in the capstone of these notes is at most six lines.
 
 ## Why these notes stop short
 
@@ -150,12 +149,12 @@ incentives. A reader working through them would learn a great deal of Lean,
 but would learn it through problems that have little to do with the reason
 they came.
 
-ESS implies Nash has the opposite profile. Its proof is short, its ideas are
+The capstone of the tutorial, that a strictly dominant strategy is the only
+symmetric Nash equilibrium, has the opposite profile. Its proof is short, its ideas are
 game-theoretic, and each step of the Lean proof matches a step of the argument
 on paper. That makes it the right place to learn the tools. Having learnt
 them, a reader who wants existence knows where to find it, and can read
-`exists_isNash_mixed` or `ExistsNashEq` as a sequence of recognisable steps
-rather than as an opaque wall of code.
+`exists_isNash_mixed` or `ExistsNashEq` as a sequence of recognisable steps.
 
 With two independent developments now available, whether Brouwer's and
 Kakutani's theorems should enter Mathlib itself, and in what generality, is a
@@ -179,6 +178,7 @@ those versions.
 - [`elazarg/GameTheory`](https://github.com/elazarg/GameTheory), commit
   [`1dba332`](https://github.com/elazarg/GameTheory/tree/1dba33272108204204758c6eaa5ef8ce49a428c5).
 - [`harfe/fixed-point-theorems-lean4`](https://github.com/harfe/fixed-point-theorems-lean4),
-  and its fork
-  [`elazarg/fixed-point-theorems-lean4`](https://github.com/elazarg/fixed-point-theorems-lean4),
-  commit [`d9c3aba`](https://github.com/elazarg/fixed-point-theorems-lean4/tree/d9c3aba7340f21a13df59c61d92bfe9622e40da2).
+and its fork
+[`elazarg/fixed-point-theorems-lean4`](https://github.com/elazarg/fixed-point-theorems-lean4),
+commit
+[`d9c3aba`](https://github.com/elazarg/fixed-point-theorems-lean4/tree/d9c3aba7340f21a13df59c61d92bfe9622e40da2).

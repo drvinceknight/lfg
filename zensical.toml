@@ -11,14 +11,32 @@ extra_javascript = [
 
 nav = [
     "index.md",
-    { "Tutorial" = [
+    { "Tutorials" = [
         "tutorial/index.md",
-        "tutorial/01-getting-lean-to-talk-back.md",
-        "tutorial/02-a-game-as-a-lean-object.md",
-        "tutorial/03-the-first-proof.md",
-        "tutorial/04-quantifiers.md",
-        "tutorial/05-two-definitions.md",
-        "tutorial/06-the-capstone.md",
+        { "1. The odd numbers" = [
+            "tutorial/odd-numbers/index.md",
+            "tutorial/odd-numbers/01-lean-computes.md",
+            "tutorial/odd-numbers/02-checking-one-case.md",
+            "tutorial/odd-numbers/03-every-n-by-induction.md",
+            "tutorial/odd-numbers/04-a-second-proof.md",
+        ] },
+        { "2a. The Prisoner's Dilemma" = [
+            "tutorial/prisoners-dilemma/01-getting-lean-to-talk-back.md",
+            "tutorial/prisoners-dilemma/02-a-game-as-a-lean-object.md",
+            "tutorial/prisoners-dilemma/03-the-first-proof.md",
+            "tutorial/prisoners-dilemma/04-quantifiers.md",
+            "tutorial/prisoners-dilemma/05-nash-equilibrium.md",
+            "tutorial/prisoners-dilemma/06-the-capstone.md",
+            "tutorial/prisoners-dilemma/07-every-prisoners-dilemma.md",
+        ] },
+        { "2b. Press and Dyson" = [
+            "tutorial/press-dyson/index.md",
+            "tutorial/press-dyson/01-memory-one-strategies.md",
+            "tutorial/press-dyson/02-the-game-as-a-markov-chain.md",
+            "tutorial/press-dyson/03-akins-lemma.md",
+            "tutorial/press-dyson/04-extortion.md",
+            "tutorial/press-dyson/05-a-converse-that-fails.md",
+        ] },
     ] },
     { "How-to guides" = [
         "how-to/index.md",
@@ -33,6 +51,7 @@ nav = [
         "how-to/use-a-hypothesis.md",
         "how-to/find-a-lemma.md",
         "how-to/read-an-error.md",
+        "how-to/ess.md",
         "how-to/mixed-payoff.md",
         "how-to/hawk-dove-ess.md",
     ] },
@@ -40,6 +59,7 @@ nav = [
         "reference/index.md",
         "reference/tactics.md",
         "reference/symbols.md",
+        "reference/vocabulary.md",
     ] },
     { "Explanation" = [
         "explanation/index.md",
@@ -48,6 +68,7 @@ nav = [
         "explanation/computation.md",
         "explanation/definitions.md",
         "explanation/nash-existence.md",
+        "explanation/ai-assistants.md",
     ] },
 ]
 

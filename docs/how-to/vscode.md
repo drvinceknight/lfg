@@ -1,8 +1,8 @@
 # Set up VS Code for Lean
 
 Lean is written in constant conversation with the compiler, and the pane that
-shows that conversation is called the *infoview*. Without it we are working
-blind, so an editor extension is the one piece of setup that is not optional.
+shows that conversation is called the *infoview*. The tutorial relies on it
+throughout, so an editor extension is needed.
 This page covers VS Code; [Set up Neovim for Lean](neovim.md) covers the other
 common choice.
 
@@ -24,12 +24,12 @@ palette brings it back.
 
 It shows the goal and the messages at the text cursor, and redraws as the
 cursor moves, exactly as described in the tutorial. In addition, it carries an
-All Messages section, which lists every message in the file at once. That is
-worth knowing when comparing a screen with the output quoted in these notes,
-which is always the output at one position.
+All Messages section, which lists every message in the file at once. The output
+quoted in these notes is always the output at one position, so it matches the
+upper section, not All Messages.
 
-With the file from chapter 1 of the tutorial open and the cursor on line 6, the
-window looks like this:
+With the file from chapter 1 of the Prisoner's Dilemma tutorial open and the cursor
+on line 6, the window looks like this:
 
 ![VS Code with Hello.lean open, the cursor on line 6, and the infoview showing
 "temptation : ℝ"](../assets/screenshots/vscode-ch1.png)

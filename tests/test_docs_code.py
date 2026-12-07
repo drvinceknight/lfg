@@ -16,7 +16,7 @@ import pytest
 
 REPOSITORY_ROOT = Path(__file__).parent.parent
 DOCS_ROOT = REPOSITORY_ROOT / "docs"
-LEAN_LIBRARY_ROOT = REPOSITORY_ROOT / "GameTheory"
+LEAN_LIBRARY_ROOT = REPOSITORY_ROOT / "LeanGT"
 
 FENCE_PATTERN = re.compile(r"^```lean4?\n(.*?)^```", re.MULTILINE | re.DOTALL)
 SKIP_MARKER = "<!-- lean-block: no-check -->"

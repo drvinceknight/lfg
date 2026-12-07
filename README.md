@@ -3,25 +3,29 @@
 <img src="docs/assets/logo-large.svg" alt="" width="96" align="right">
 
 Notes on the Lean theorem prover, written for readers who already know game
-theory and have never written a line of Lean. The destination is a single
-theorem: an evolutionarily stable strategy is a symmetric Nash equilibrium.
+theory and have never written a line of Lean. There are three tutorials: the sum
+of the odd numbers, as a first taste; the Prisoner's Dilemma, proving that in every
+Prisoner's Dilemma mutual defection is the only symmetric Nash equilibrium; and
+Press and Dyson's zero-determinant strategies for the iterated Prisoner's
+Dilemma.
 
-The notes are published at <https://drvinceknight.github.io/lean/>. They follow
+The notes are published at <https://vknight.org/lean/>. They follow
 the [Diátaxis](https://diataxis.fr) split and live in `docs/`.
-The Lean sources they draw on live in `GameTheory/`.
+The Lean sources they draw on live in `LeanGT/`.
 
 ## Installation
 
 We manage the Lean toolchain with `elan` and the Python tooling with `uv`.
-Install `elan`, then fetch the prebuilt Mathlib artefacts and build:
+Install Lean following the [official instructions](https://lean-lang.org/install/),
+then fetch the prebuilt Mathlib artefacts and build:
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-The cache download is around 7GB and the compiler a further 3GB, so allow for
-it. Once cached, a rebuild takes a couple of seconds.
+The cache unpacks to around 7.5GB and the compiler takes a few GB more, so
+allow for it. Once cached, a rebuild takes a couple of seconds.
 
 ## Documentation
 
@@ -36,7 +40,7 @@ uv run zensical serve      # preview locally
 ## Tests
 
 Every fenced `lean4` block in `docs/` must appear verbatim in a file under
-`GameTheory/` that `lake build` compiles. This is enforced by the test suite,
+`LeanGT/` that `lake build` compiles. This is enforced by the test suite,
 so that a Mathlib bump which breaks a proof also breaks the notes that quote
 it:
 

@@ -1,16 +1,16 @@
 # Write a new definition
 
 This page shows how to add a game-theoretic concept, such as a best response
-or weak dominance, in the style of the tutorial's definitions, and how to
-check that it means what was intended. The checks matter more than the
-definition: Lean verifies that a definition is well formed, never that it is
-the right one.
+or weak dominance, in the style of the tutorials' definitions, and how to
+check that it means what was intended. Lean verifies that a definition is well
+formed, but not that it is the one we wanted, so most of this page is about
+checks.
 
 ## The shape of a definition
 
 A concept that is true or false of some strategies is a `def` whose type is
 `Prop`. The type of strategies is an implicit argument, so that the definition
-applies to every game; the payoff function and the strategies involved are
+applies to every symmetric game; the payoff function and the strategies involved are
 explicit:
 
 ```lean4
@@ -21,7 +21,7 @@ def IsBestResponse {Strategy : Type} (payoffs : Strategy → Strategy → ℝ)
   ∀ alternative : Strategy, payoffs alternative opponent ≤ payoffs response opponent
 ```
 
-Three conventions are worth keeping. Names of statements are in upper camel
+We follow three conventions. Names of statements are in upper camel
 case, often starting with `Is`. Every definition has a documentation comment
 saying in words what it means. And comparisons are written with the worse
 payoff on the left, so that goal states read consistently.
@@ -54,7 +54,7 @@ theorem isSymmetricNash_iff_isBestResponse {Strategy : Type}
 
 `Iff.rfl` succeeds only when the two sides unfold to the same statement. Had
 the inequality in `IsBestResponse` been written the wrong way round, this line
-would fail, which is exactly the point.
+would fail.
 
 ## A known implication
 
@@ -84,5 +84,5 @@ such edge cases is one of the main benefits of formalising a definition.
 
 Finally, a definition should give the known answer on a familiar game. See
 [Encode a new game](encode-a-game.md) for checks of this kind, and
-[Definitions and proofs](../explanation/definitions.md) for why they are
-worth the trouble.
+[Definitions and proofs](../explanation/definitions.md) for an example of what
+goes wrong without them.

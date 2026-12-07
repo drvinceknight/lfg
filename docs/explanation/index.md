@@ -14,3 +14,5 @@ surprised us.
   harder than formalising a proof, using two equivalent definitions of an ESS.
 - [Nash's existence theorem](nash-existence.md): what a formal proof would
   require, and why these notes stop short of it.
+- [AI assistants](ai-assistants.md): what the kernel guarantees about a proof
+  an assistant wrote, what it does not, and how these notes were written.

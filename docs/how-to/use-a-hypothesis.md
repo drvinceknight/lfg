@@ -42,7 +42,7 @@ the hypothesis a strict one, and `le_of_lt : a < b → a ≤ b` bridges the gap:
 
 After `apply le_of_lt` the goal is the strict inequality, which `gap` matches.
 The last two lines can be combined as `exact le_of_lt gap`, which is how the
-tutorial's capstone writes it.
+capstone of the Prisoner's Dilemma tutorial writes it.
 
 ## A statement of existence
 

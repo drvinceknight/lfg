@@ -5,6 +5,12 @@ history explains several things a newcomer notices: why it feels like a
 programming language, why its mathematics lives in a separate community
 library, and why older material online often does not compile.
 
+![A timeline from 2013 to 2026: Lean begins at Microsoft Research in 2013, Lean 3
+and the library that becomes Mathlib in 2017, Scholze's challenge in 2020, the
+Liquid Tensor Experiment completed in 2022, Lean 4 with Mathlib ported in 2023,
+and a proof of the Riemann hypothesis checked in Lean in
+2026](../assets/diagrams/timeline.svg)
+
 ## A theorem prover from Microsoft Research
 
 Leonardo de Moura launched the Lean project in 2013 at Microsoft Research in
@@ -15,7 +21,7 @@ person writes the proof with the automation that makes long proofs bearable.
 
 Like Coq, now renamed Rocq, Lean is founded on dependent type theory, a
 variant of the calculus of inductive constructions. This is the setting in
-which, as chapter 3 of the tutorial put it, a statement is a type and a proof
+which, as the tutorials put it, a statement is a type and a proof
 is a value of that type.
 
 The first versions, later known as Lean 1 and Lean 2, were experimental. They
@@ -39,25 +45,34 @@ could handle research mathematics at the frontier, not only textbook results.
 
 ## Lean 4
 
-Lean 4 is a reimplementation rather than an upgrade. De Moura and Sebastian
+Lean 4 was rewritten from scratch. De Moura and Sebastian
 Ullrich described it in 2021 as a theorem prover and programming language, and
 it is largely written in Lean itself. It is fast enough to be used for
-ordinary programs, which is why the tutorial could `#eval` an action in
-chapter 2, and why tactics such as `norm_num` are ordinary Lean code that
+ordinary programs, and tactics such as `norm_num` are ordinary Lean code that
 anybody can read or write.
 
 Lean 4 was not backwards compatible with Lean 3, so Mathlib had to be
 translated, partly by an automatic tool and partly by hand. The port was
 declared complete on 16 July 2023, and Lean 4.0.0 was released on 8 September
 2023. This is why material written for Lean 3, with syntax such as `begin`
-and `end` around proofs, does not work today, and it is worth checking which
-version any tutorial found online was written for.
+and `end` around proofs, does not work today. A tutorial found online may have
+been written for Lean 3, so check which version it uses.
 
 In July 2023 the Lean Focused Research Organization was formed as a
 non-profit, under Convergent Research, with de Moura as its chief architect.
 Its purpose is to develop Lean's core systems and guide the project towards
 long-term sustainability. Lean now ships a new release roughly every month,
 and Mathlib tracks each one, which is why these notes pin both.
+
+## The Riemann hypothesis
+
+On 20 November 2026 Levent Alpöge released a proof of the Riemann hypothesis as a
+Lean library of about 17 million lines. The statement it proves is the one
+already in Mathlib, `RiemannHypothesis`. Within a day, members of the community
+had compiled it and checked the exported proof with Lean's kernel and with
+several independent checkers, as the Lean FRO and the Mathlib Initiative reported
+on 21 November. Their post adds that explaining the new ideas in the proof is
+work still to come.
 
 ## Why this matters here
 
@@ -75,6 +90,9 @@ nothing.
 
 The dates and events on this page are drawn from the following.
 
+- [Lean verification of the Riemann
+  Hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/),
+  Lean FRO and Mathlib Initiative, 21 November 2026.
 - [Lean (proof assistant)](https://en.wikipedia.org/wiki/Lean_(proof_assistant)),
   Wikipedia.
 - [Leonardo de Moura](https://en.wikipedia.org/wiki/Leonardo_de_Moura),

@@ -1,11 +1,17 @@
 # Computation and the real numbers
 
-Twice in the tutorial the real numbers refused to be computed. In chapter 2,
-`#eval payoff defect cooperate` returned a Cauchy sequence with a hole in it
-rather than 5. In chapter 3, `decide` failed on an inequality between two
-payoffs that `norm_num` then proved at once. Both have the same cause, and
-understanding it explains a distinction that runs through all of Lean: the
-difference between computing an answer and proving one.
+The real numbers refuse to be computed. With the Prisoner's Dilemma of the tutorial,
+asking Lean to evaluate a payoff with `#eval payoff defect cooperate` returns a Cauchy
+sequence with a hole in it rather than 5:
+
+```
+Real.ofCauchy (sorry /- 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, ... -/)
+```
+
+Similarly, `decide` fails on an inequality between two payoffs that `norm_num`
+proves at once. Both have the same cause, and understanding it explains a
+distinction that runs through all of Lean: the difference between computing an
+answer and proving one.
 
 ## Two kinds of tactic
 
@@ -76,8 +82,8 @@ a procedure, and there is a mathematical reason for that. A real number in
 Mathlib is an equivalence class of Cauchy sequences of rationals, and no
 finite amount of computation on two such sequences can decide in general
 whether they represent equal numbers. This is the hole that `#eval` showed
-in chapter 2: it could print the terms of the constant sequence 5, and
-nothing more.
+above: it could print the terms of the constant sequence 5, but not decide
+what number they represent.
 
 Lean records which axioms each result depends on, and `#print axioms` reports
 them:
@@ -115,12 +121,9 @@ tutorial, including the capstone, depends on the same three axioms, which are
 the standard foundations of Mathlib and correspond to ordinary classical
 mathematics.
 
-In summary, classical axioms are harmless in a proof and fatal in a
-computation. `decide` needs a computation, so it fails on the reals.
-`norm_num` needs only a proof, so it succeeds. This is also why these notes
-prove things about payoffs rather than evaluate them. The payoffs are real
-numbers, and in Lean real numbers are for reasoning about, not for
-calculating with.
+`decide` needs a computation, so it fails on the reals. `norm_num` needs only a
+proof, so it succeeds. This is also why these notes prove things about payoffs
+and never evaluate them: the payoffs are real numbers.
 
 ## A practical rule
 
