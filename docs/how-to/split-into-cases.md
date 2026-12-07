@@ -23,8 +23,8 @@ variable is replaced by the constructor everywhere, including in hypotheses.
 
 `by_cases` splits on any statement, whether or not a type is involved. It
 gives a goal `case pos`, where the statement holds, and a goal `case neg`,
-where it does not. This is how the capstone separates the resident from other
-strategies:
+where it does not. This is how [the ESS proof](ess.md) separates the resident
+from other strategies:
 
 ```lean4
   by_cases same : deviation = resident
@@ -33,9 +33,9 @@ strategies:
 
 ## Alternatives in a hypothesis
 
-When a hypothesis says `P ∨ Q`, `rcases` produces one goal assuming `P` and
-one assuming `Q`. A pattern names the pieces: `|` separates alternatives, and
-`⟨ ⟩` takes apart a conjunction.
+When a hypothesis says `P ∨ Q`, `rcases` produces one goal assuming `P` and one
+assuming `Q`, as in the same proof. A pattern names the pieces: `|` separates
+alternatives, and `⟨ ⟩` takes apart a conjunction.
 
 ```lean4
   · rcases stable deviation same with worse | ⟨tie, _⟩

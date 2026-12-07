@@ -59,7 +59,7 @@ fearful : sucker < punishment
 ⊢ reward < temptation
 ```
 
-which `linarith` closes from `greedy`. The unfolding step is not optional:
+which `linarith` closes from `greedy`. The unfolding step is needed, because
 `linarith` treats `symbolicPayoff ... defect cooperate` as an opaque quantity
 and, without `simp only`, reports that it failed to find a contradiction.
 
@@ -98,16 +98,16 @@ Lean reports hypotheses a proof never uses. An earlier draft of the mixed
 strategy example above also assumed `probability ≤ 1`, and the build said:
 
 ```
-warning: GameTheory/HowTo/Inequalities.lean:30:5: Variable name `upper` is not explicitly referenced.
+warning: LeanGT/HowTo/Inequalities.lean:30:5: Variable name `upper` is not explicitly referenced.
 ```
 
-The warning is worth reading as mathematics. The inequality holds for any
+The warning says something about the mathematics. The inequality holds for any
 non-negative weight, so the upper bound was never needed, and the statement is
 stronger without it.
 
 ## Which tactic
 
-In summary:
+The table collects the cases above.
 
 | The goal involves                        | Use                              |
 | ---------------------------------------- | -------------------------------- |

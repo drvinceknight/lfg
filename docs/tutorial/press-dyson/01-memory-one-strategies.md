@@ -7,12 +7,11 @@ have been, so a memory-one strategy is four probabilities of cooperating:
 the opponent defected, after we defected and the opponent cooperated, and after
 mutual defection. This chapter writes that down.
 
-Create `GameTheory/PressDyson/Strategies.lean`, and add
-`import GameTheory.PressDyson.Strategies` to `GameTheory.lean`. We build on the
-`Action` type and `payoff` function of the first path, so the file begins:
+Create `LeanGT/PressDyson/Strategies.lean`. We build on the `Action` type and
+`payoff` function of the Prisoner's Dilemma tutorial, so the file begins:
 
 ```lean4
-import GameTheory.PrisonersDilemma
+import LeanGT.PrisonersDilemma
 
 open Action
 
@@ -47,10 +46,9 @@ state written from the strategy's own point of view. -/
 abbrev Strategy := State → ℝ
 ```
 
-This is the same move as `payoff` in the first path, which was a function from
-two actions to a real number. Nothing in the type says the values lie between
-zero and one. We will add that condition where a result needs it, and an
-interesting observation is that the central results of this path never do.
+This is the same move as `payoff` in the Prisoner's Dilemma tutorial, which was
+a function from two actions to a real number. Nothing in the type says the
+values lie between zero and one. We add that condition where a result needs it.
 
 The two unconditional strategies ignore the state:
 
@@ -79,7 +77,7 @@ cooperated, whatever we did.
 ## The extortioner
 
 Press and Dyson's example of an extortionate strategy, for the payoffs 3, 0, 5
-and 1 of the first path, is \(p = (11/13, 1/2, 7/26, 0)\):
+and 1 of the Prisoner's Dilemma tutorial, is \(p = (11/13, 1/2, 7/26, 0)\):
 
 ```lean4
 /-- Press and Dyson's extortionate strategy for the payoffs 3, 0, 5, 1. -/
@@ -90,17 +88,10 @@ noncomputable def extortioner : Strategy
   | (defect, defect) => 0
 ```
 
-Without `noncomputable`, Lean refuses the definition:
-
-```
-failed to compile definition, consider marking it as 'noncomputable' because
-it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
-```
-
-Division of real numbers, like their comparison in chapter 3 of the first path,
-cannot be run as a program. `noncomputable` tells Lean that we only intend to
-reason about this function, never to evaluate it. `payoff` did not need the
-keyword because 3, 0, 5 and 1 involve no division. [Computation and the real
+Division of real numbers cannot be run as a program, so without
+`noncomputable` Lean refuses the definition. The keyword says that we only
+intend to reason about this function, never to evaluate it. `payoff` did not
+need it because 3, 0, 5 and 1 involve no division. [Computation and the real
 numbers](../../explanation/computation.md) explains the distinction.
 
 ## Whose point of view
@@ -123,8 +114,8 @@ opponent's strategy appears as \((q_1, q_3, q_2, q_4)\) in our ordering. In Lean
 it is not a convention to remember but a function we apply, and chapter 2 uses
 it exactly once.
 
-## Where we are
+## Where you are
 
-A memory-one strategy is a function from four states to the reals. We have
-written four, `allC`, `allD`, `tft` and `extortioner`, and any other function
-from states to reals is one more. In chapter 2 we let two strategies play.
+You have written a memory-one strategy as a function from four states to the
+reals, and defined four of them: `allC`, `allD`, `tft` and `extortioner`. In
+chapter 2 you let two strategies play.

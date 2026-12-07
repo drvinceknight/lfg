@@ -1,8 +1,8 @@
 # Set up Neovim for Lean
 
 Lean is written in constant conversation with the compiler, and the pane that
-shows that conversation is called the *infoview*. Without it we are working
-blind, so an editor plugin is the one piece of setup that is not optional. This
+shows that conversation is called the *infoview*. The tutorial relies on it
+throughout, so an editor plugin is needed. This
 page covers Neovim; [Set up VS Code for Lean](vscode.md) covers the other
 common choice.
 
@@ -79,24 +79,22 @@ a `#check` on line 6 appears as:
 temptation : ℝ
 ```
 
-In a full editor, with the file from chapter 1 of the tutorial open and the
-cursor on line 6, that looks as follows. The `I` in the left margin marks the
-lines that carry an informational message.
+In a full editor, with the file from chapter 1 of the Prisoner's Dilemma tutorial
+open and the cursor on line 6, that looks as follows. The `I` in the left margin
+marks the lines that carry an informational message.
 
 ![Neovim with Hello.lean on the left and the infoview on the right, showing
 "temptation : ℝ" for the #check on line 6](../assets/screenshots/neovim-ch1.png)
 
 Move the cursor to a line Lean has no message for and the pane goes empty.
-That is expected, not a fault.
 
-Inside a proof the infoview shows the goals instead. Here the cursor is on
-line 13 of the capstone from chapter 6, just after `rcases` has split the
-proof in two. The first goal, `case neg.inl`, has `worse` in its context, and
-the second is below it. The 🎉 in the margin marks declarations whose proofs
-are complete.
+Inside a proof the infoview shows the goals instead. Here the cursor is on the
+`linarith` line of the capstone from chapter 6, and the goal `case neg` has
+`tempted` and `beaten` in its context. The 🎉 in the margin marks declarations
+whose proofs are complete.
 
 ![Neovim with the capstone proof on the left and the infoview on the right,
-showing two goals, neg.inl and neg.inr](../assets/screenshots/neovim-ch6.png)
+showing the goal case neg](../assets/screenshots/neovim-ch6.png)
 
 ## Key mappings
 
@@ -120,8 +118,8 @@ that is what we write here.
 | `\\`      | Ask which abbreviation would type the symbol under the cursor |
 
 A pin freezes a goal in the pane so that it stays visible while the cursor moves
-elsewhere. This is the way to compare the goal before a tactic with the goal
-after it, and it is worth learning early.
+elsewhere, which is how to compare the goal before a tactic with the goal after
+it.
 
 `\r` is the one to reach for when the infoview stops responding or reports
 something that is clearly stale. Restarting the file is cheap and fixes almost

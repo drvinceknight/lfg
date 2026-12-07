@@ -12,12 +12,11 @@ Then the weighted sum is \(\alpha s_X + \beta s_Y + \gamma\), and Akin's lemma
 says it is zero. Such a \(p\) is a *zero-determinant* strategy, and it fixes a
 linear relation between the long-run payoffs whatever the opponent does.
 
-Create `GameTheory/PressDyson/ZeroDeterminant.lean`, add it to
-`GameTheory.lean`, and state the theorem. With payoffs 3, 0, 5 and 1, the four
-conditions on \(\tilde p\) read:
+Create `LeanGT/PressDyson/ZeroDeterminant.lean` and state the theorem. With
+payoffs 3, 0, 5 and 1, the four conditions on \(\tilde p\) read:
 
 ```lean4
-import GameTheory.PressDyson.Akin
+import LeanGT.PressDyson.Akin
 
 open Action
 
@@ -34,15 +33,14 @@ theorem zero_determinant (p q : Strategy) (v : State → ℝ) (α β γ : ℝ)
   rcases hv with ⟨_, total, steady⟩
   have lemma_of_akin := akin p q v steady
   rw [h_cc, h_cd, h_dc, h_dd] at lemma_of_akin
-  simp only [scoreX, scoreY, payoff]
+  simp only [scoreX, scoreY, payoff, temptation, reward, punishment, sucker]
   linear_combination lemma_of_akin - γ * total
 ```
 
-The proof follows the paragraph above. `rcases`, which took apart a
-disjunction in the first path's capstone, also takes apart a conjunction: the
-stationarity hypothesis has three components, and the pattern names the last
-two and discards the first, which says the probabilities are non-negative and
-which the proof never needs. Akin's
+The proof follows the paragraph above. `rcases`, which took a pair apart in
+chapter 2, also takes apart a conjunction: the stationarity hypothesis has three
+components, and the pattern names the last two and discards the first, which
+says the probabilities are non-negative and which the proof never needs. Akin's
 lemma applies to the third. Rewriting with the four conditions replaces each
 \(\tilde p(s)\) by its combination of payoffs, and unfolding the scores turns
 the goal into arithmetic.
@@ -73,10 +71,16 @@ theorem extortion (q : Strategy) (v : State → ℝ)
   linear_combination 26 * h
 ```
 
-The four `by norm_num [extortioner]` blocks check the four conditions, one per
-state: for example \(7/26 = 5/26 + 0 + 2/26\) in state `dc`. The opponent `q`
-is a variable, so the theorem holds for every memory-one opponent at once. That
-is the content of "whatever the opponent does", and in Lean it is simply the
+The `have` line applies `zero_determinant` like a function, as the Prisoner's
+Dilemma tutorial applied `claim` to `defect`, giving it the strategies, the
+distribution and the three coefficients. Its next four arguments are proofs of
+its four conditions, and each is written in place: `(by norm_num [extortioner])`
+is a tactic proof, exactly like the ones that follow `:=`, wrapped in brackets
+so that it can sit in an argument list. The four of them check the four
+conditions, one per state: for example \(7/26 = 5/26 + 0 + 2/26\) in state `dc`.
+The last argument, `hv`, is the stationarity hypothesis. The opponent `q` is a
+variable, so the theorem holds for every memory-one opponent at once. That is
+the content of "whatever the opponent does", and in Lean it is simply the
 absence of any assumption about `q`.
 
 Chapter 2's numbers are an instance:
@@ -89,7 +93,7 @@ example : scoreX settled - 1 = 3 * (scoreY settled - 1) :=
 
 ## Breaking it
 
-It is worth seeing the theorem fail. Add a strategy to the end of the file that
+To see the theorem fail, add a strategy to the end of the file that
 is nearly the extortioner, with its third probability changed from 7/26 to 1/4,
 a difference of less than 0.02, and try the same proof:
 
@@ -132,10 +136,10 @@ goal False](../../assets/screenshots/vscode-press-dyson-ch4.png)
 `False` and stopped. The other three conditions still hold, and the message
 points at the one that does not. Delete the two additions before going on.
 
-## Where we are
+## Where you are
 
-We have proved Press and Dyson's theorem: every zero-determinant strategy fixes
+You have proved Press and Dyson's theorem: every zero-determinant strategy fixes
 a linear relation between the long-run payoffs, against every memory-one
 opponent. As a corollary, \((11/13, 1/2, 7/26, 0)\) extorts every opponent with
-factor 3. In chapter 5 we ask whether the zero-determinant strategies are the
+factor 3. In chapter 5 you ask whether the zero-determinant strategies are the
 only ones that can do this.

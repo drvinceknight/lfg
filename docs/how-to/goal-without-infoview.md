@@ -1,8 +1,8 @@
 # Read a goal without an infoview
 
 The infoview is the normal way to watch a goal change under a tactic, and
-setting up [Neovim](neovim.md) or [VS Code](vscode.md) is worth the ten minutes
-it takes. It is not the only way, though. Everything the infoview knows comes
+setting up [Neovim](neovim.md) or [VS Code](vscode.md) takes about ten minutes.
+Everything the infoview knows comes
 from the compiler, and the compiler will also say it on standard output.
 
 This page is for three situations. The first is a machine on which no plugin can
@@ -33,8 +33,8 @@ lake build
 ```
 
 ```
-info: GameTheory/Tracing.lean:8:2: ⊢ StrictlyDominates payoff defect cooperate
-info: GameTheory/Tracing.lean:10:2: opponent : Action
+info: LeanGT/Tracing.lean:8:2: ⊢ StrictlyDominates payoff defect cooperate
+info: LeanGT/Tracing.lean:10:2: opponent : Action
 ⊢ payoff cooperate opponent < payoff defect opponent
 ```
 
@@ -53,7 +53,7 @@ tactic is itself a way of asking what the goal was. Removing the final line
 above gives:
 
 ```
-error: GameTheory/Tracing.lean:7:55: unsolved goals
+error: LeanGT/Tracing.lean:7:55: unsolved goals
 case cooperate
 ⊢ payoff cooperate cooperate < payoff defect cooperate
 
@@ -73,15 +73,12 @@ Nothing special is needed for the commands that ask Lean a direct question.
 can be read entirely from a terminal:
 
 ```
-info: GameTheory/Hello.lean:6:0: temptation : ℝ
-info: GameTheory/Hello.lean:8:0: ℝ : Type
+info: LeanGT/Hello.lean:6:0: temptation : ℝ
+info: LeanGT/Hello.lean:8:0: ℝ : Type
 ```
 
 ## Limitations
 
-This is a workable substitute and not an equal one. Every look costs a rebuild,
-so the tight loop of moving a cursor and reading a goal becomes a loop of
-editing, saving and waiting. Hover documentation, jump to definition, and the
-`exact?` style searches all still work, but only through an editor with a
-language server. Relying on this page often is a sign that the plugin is worth
-installing after all.
+Every look costs a rebuild, so moving a cursor and reading a goal becomes
+editing, saving and waiting. Hover documentation and jump to definition need an
+editor with a language server, and are not available this way.

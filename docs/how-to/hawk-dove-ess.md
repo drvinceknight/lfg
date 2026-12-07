@@ -114,8 +114,8 @@ equilibrium. The ESS therefore rests on the second condition, and
 u(\tfrac12, q) - u(q, q) = \tfrac12 - 2q + 2q^2 = 2\left(q - \tfrac12\right)^2 > 0.
 \]
 
-In the notation of the tutorial's `IsESS`, every mutant falls into the right
-branch of the disjunction.
+In the notation of [`IsESS`](ess.md), every mutant falls into the right branch
+of the disjunction.
 
 ## The ESS conditions in Lean
 
@@ -165,8 +165,8 @@ which is the displayed inequality above. `nlinarith` closes it from the hint
 
 ## What follows
 
-The capstone of the tutorial now gives the Nash property with no further
-work:
+Since [every ESS is a Nash equilibrium](ess.md), the Nash property follows with
+no further work:
 
 ```lean4
 theorem halfHawk_isSymmetricNash : IsSymmetricNash (expectedPayoff payoff) halfHawk :=

@@ -1,17 +1,15 @@
 # Read an error message
 
-Lean's error messages are precise but not always friendly. This page lists
-the errors met most often when writing game theory in Lean, each with the
-message as Lean prints it, what it means, and the usual fix. The position
-before each message, such as `12:10`, is the line and column where Lean
-reports the problem.
+This page lists the errors met most often when writing game theory in Lean, each with
+the message as Lean prints it, what it means, and the usual fix. The position before
+each message, such as `12:10`, is the line and column where Lean reports the problem.
 
 ## unsolved goals
 
 This is the most common error of all:
 
 ```
-error: GameTheory/Probe.lean:9:41: unsolved goals
+error: LeanGT/Probe.lean:9:41: unsolved goals
 ⊢ payoff defect cooperate = 5
 ```
 
@@ -25,7 +23,7 @@ existing one: this message came from `norm_num` without `[payoff]`.
 Sometimes the goal left over looks too simple to have been missed:
 
 ```
-error: GameTheory/Probe2.lean:3:25: unsolved goals
+error: LeanGT/Probe2.lean:3:25: unsolved goals
 ⊢ 3 < 5
 ```
 
@@ -40,7 +38,7 @@ error that mentions imports.
 A misspelt name produces:
 
 ```
-error: GameTheory/Probe.lean:12:10: Unknown identifier `payof`
+error: LeanGT/Probe.lean:12:10: Unknown identifier `payof`
 ```
 
 A name Lean does not know: usually a typo, a missing import, or a namespace
@@ -54,7 +52,7 @@ and the second disappears.
 A name defined in two places produces:
 
 ```
-error: GameTheory/HowTo/EveryStrategy.lean:12:45: Ambiguous term
+error: LeanGT/HowTo/EveryStrategy.lean:12:45: Ambiguous term
   payoff
 Possible interpretations:
   _root_.payoff : Action → Action → ℝ
@@ -72,7 +70,7 @@ opening it. See [Encode a new game](encode-a-game.md).
 A payoff matrix with cells left out produces:
 
 ```
-error: GameTheory/Probe.lean:16:2: Missing cases:
+error: LeanGT/Probe.lean:16:2: Missing cases:
 cooperate, defect
 defect, cooperate
 ```
@@ -85,7 +83,7 @@ matrix. The message lists exactly which, so add a line for each.
 A proof of the wrong statement produces:
 
 ```
-error: GameTheory/Probe.lean:23:2: Type mismatch
+error: LeanGT/Probe.lean:23:2: Type mismatch
   smaller
 has type
   a < b
@@ -103,7 +101,7 @@ lemma](find-a-lemma.md).
 When `linarith` cannot find its argument, it shows what it tried:
 
 ```
-error: GameTheory/Probe.lean:20:2: linarith failed to find a contradiction
+error: LeanGT/Probe.lean:20:2: linarith failed to find a contradiction
 x : ℝ
 positive : 0 < x
 a✝ : 0 ≤ x
@@ -123,7 +121,7 @@ inequality](prove-an-inequality.md).
 A tactic applied to a goal of the wrong shape produces messages such as:
 
 ```
-error: GameTheory/Probe.lean:26:8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+error: LeanGT/Probe.lean:26:8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
 
 ⊢ payoff cooperate defect < payoff defect defect
 ```
@@ -136,14 +134,14 @@ the goal and choose a tactic that fits its shape.
 Dot notation on a theorem that cannot be found produces:
 
 ```
-error: GameTheory/HowTo/MixedPayoff.lean:22:9: Invalid field `isSymmetricNash`: The environment does not contain `Function.isSymmetricNash`, so it is not possible to project the field `isSymmetricNash` from an expression
+error: LeanGT/HowTo/MixedPayoff.lean:22:9: Invalid field `isSymmetricNash`: The environment does not contain `Function.isSymmetricNash`, so it is not possible to project the field `isSymmetricNash` from an expression
 ```
 
 `stable.isSymmetricNash` asks for the theorem `IsESS.isSymmetricNash`, since
 `stable` is a proof of an `IsESS` statement. When that theorem is not
 available, Lean unfolds `IsESS` to the `∀` underneath and tries again under
 the name `Function`, which is what the message reports. The usual cause is a
-missing import, here of `GameTheory.Capstone`, or a misspelt theorem name.
+missing import, here of `LeanGT.HowTo.ESS`, or a misspelt theorem name.
 
 ## decide failed
 

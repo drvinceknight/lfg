@@ -6,7 +6,7 @@ converse holds: is every strategy that fixes a relation against every opponent
 zero-determinant? It is not, and the counterexample is the simplest strategy
 there is.
 
-Create `GameTheory/PressDyson/Converse.lean` and add it to `GameTheory.lean`.
+Create `LeanGT/PressDyson/Converse.lean`.
 
 ## Always defecting fixes a relation
 
@@ -16,7 +16,8 @@ on `dc`, our payoff is \(1 + 4 v_{dc}\) and the opponent's is \(1 - v_{dc}\),
 so \(-(s_X - 1) = 4\,(s_Y - 1)\) whatever the opponent does:
 
 ```lean4
-import GameTheory.PressDyson.ZeroDeterminant
+import LeanGT.PressDyson.ZeroDeterminant
+import Mathlib.Tactic.Linarith
 
 open Action
 
@@ -28,7 +29,7 @@ theorem allD_relation (q : Strategy) (v : State → ℝ) (hv : IsStationary allD
   have never_cd := steady cd
   simp only [next, transition, prob, allD, zero_mul, mul_zero, add_zero]
     at never_cc never_cd
-  simp only [scoreX, scoreY, payoff]
+  simp only [scoreX, scoreY, payoff, temptation, reward, punishment, sucker]
   linarith
 ```
 
@@ -38,7 +39,8 @@ which we cooperated. `simp only` unfolds them, and the three extra names in the
 list, `zero_mul`, `mul_zero` and `add_zero`, are Mathlib's rules
 \(0 \cdot a = 0\), \(a \cdot 0 = 0\) and \(a + 0 = a\). Since always defecting
 cooperates with probability zero, every term of each equation is multiplied by
-zero, and the rules clear them away, leaving:
+zero, and the rules clear them away. Among the hypotheses, which also name `q`,
+`v` and `steady`, are now:
 
 ```
 total : v cc + v cd + v dc + v dd = 1
@@ -58,10 +60,9 @@ goal](../../assets/screenshots/vscode-press-dyson-ch5.png)
 These are the paper argument in Lean's notation: the two states in which we
 cooperated carry no weight. After unfolding the scores, the goal is a linear
 equation in the four weights, and it follows from `total`, `never_cc` and
-`never_cd` by adding and scaling. `linarith` finds that combination for us. It
-is a Mathlib tactic, like `linear_combination`, but it searches for the
-coefficients rather than being told them, and it proves inequalities as well as
-equations.
+`never_cd` by adding and scaling. `linarith`, met in chapter 6 of the Prisoner's
+Dilemma tutorial, finds that combination for us. Unlike `linear_combination`, it
+searches for the coefficients rather than being told them.
 
 ## But it is not zero-determinant
 
@@ -81,12 +82,12 @@ theorem allD_not_zero_determinant :
   linarith
 ```
 
-The proof has the shape of the first path's proof that mutual cooperation is not
-a Nash equilibrium. `¬ P` means `P → False`, so `intro claim` assumes the
-statement, and `rcases` takes it apart, naming the three coefficients and the
-four equations. After unfolding `allD` the four equations are linear in
-\(\alpha\), \(\beta\) and \(\gamma\), and inconsistent: the first, third
-and fourth give \(\alpha = -1/10\), \(\beta = -2/5\) and \(\gamma = 1/2\),
+The proof has the shape of the Prisoner's Dilemma tutorial's proof that mutual
+cooperation is not a Nash equilibrium. `¬ P` means `P → False`, so `intro claim`
+assumes the statement, and `rcases` takes it apart, naming the three
+coefficients and the four equations. After unfolding `allD` the four equations
+are linear in \(\alpha\), \(\beta\) and \(\gamma\), and inconsistent: the first,
+third and fourth give \(\alpha = -1/10\), \(\beta = -2/5\) and \(\gamma = 1/2\),
 and then the second fails. `linarith` finds the contradiction, and a goal of
 `False` is exactly what it is for: it works by deriving `False` from the
 hypotheses.
@@ -103,10 +104,10 @@ where the naive converse fails, and finding it is the kind of result that
 formalisation tends to produce, because the proof assistant will not accept the
 naive version.
 
-## Where we are
+## Where you are
 
-Across five chapters we have formalised memory-one strategies, the Markov chain
+Across five chapters you have formalised memory-one strategies, the Markov chain
 of the iterated Prisoner's Dilemma, Akin's lemma, Press and Dyson's
 zero-determinant theorem, a certified extortionate strategy, and a
-counterexample to the naive converse. The new tactics were `refine`,
-`simp only`, `linear_combination` and `linarith`.
+counterexample to the naive converse. The new tactics were `refine`, `rcases`,
+`simp only` and `linear_combination`.

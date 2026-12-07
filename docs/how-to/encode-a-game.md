@@ -1,7 +1,7 @@
 # Encode a new game
 
-This page shows how to write down a symmetric normal-form game so that the
-definitions of the tutorial, `IsSymmetricNash` and `IsESS`, apply to it. The
+This page shows how to write down a symmetric normal-form game so that
+definitions such as `IsSymmetricNash` and [`IsESS`](ess.md) apply to it. The
 recipe has three steps: a type of actions, a payoff function by cases, and a
 check that the encoding says what we meant.
 
@@ -120,4 +120,4 @@ The definitions in these notes assume a symmetric game, so a single payoff
 function suffices. A game with different roles, such as Matching Pennies,
 needs a payoff function for each player, and definitions of equilibrium that
 compare each player's payoffs separately. Nothing in the recipe above
-changes, but the tutorial's `IsSymmetricNash` no longer applies.
+changes, but the `IsSymmetricNash` of the tutorials no longer applies.

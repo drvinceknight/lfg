@@ -29,10 +29,13 @@ These cover the everyday tasks of writing game theory in Lean.
 - [Find a lemma](find-a-lemma.md) in Mathlib.
 - [Read an error message](read-an-error.md).
 
-## Mixed strategies
+## Evolutionary stability and mixed strategies
 
-These extend the tutorial from pure to mixed strategies.
+These go beyond the tutorials, to evolutionarily stable strategies and mixed
+strategies.
 
+- [Prove that an ESS is a Nash equilibrium](ess.md), defining evolutionary
+  stability along the way.
 - [Define expected payoffs for mixed strategies](mixed-payoff.md), using
   Mathlib's standard simplex.
 - [Verify a mixed ESS in Hawk-Dove](hawk-dove-ess.md), from the payoff matrix

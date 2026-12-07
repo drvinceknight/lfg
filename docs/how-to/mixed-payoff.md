@@ -58,30 +58,31 @@ theorem expectedPayoff_vertex {Action : Type} [Fintype Action] [DecidableEq Acti
   simp [expectedPayoff, Pi.single_apply]
 ```
 
-## The tutorial's definitions, for free
+## The definitions, for free
 
 `IsSymmetricNash` and `IsESS` take any type of strategies and any payoff
 function on it. The simplex is a type and `expectedPayoff payoff` is a payoff
-function on it, so both definitions, and the capstone theorem, apply to mixed
-strategies directly:
+function on it, so both definitions, and the theorem of [Prove that an ESS is a
+Nash equilibrium](ess.md), apply to mixed strategies directly:
 
 ```lean4
-/-- The capstone applies to mixed strategies without change. -/
+/-- Every ESS is a symmetric Nash equilibrium, for mixed strategies as for pure. -/
 example {Action : Type} [Fintype Action] {payoff : Action → Action → ℝ}
     {resident : stdSimplex ℝ Action} (stable : IsESS (expectedPayoff payoff) resident) :
     IsSymmetricNash (expectedPayoff payoff) resident :=
   stable.isSymmetricNash
 ```
 
-This is the design decision of the tutorial paying off: because the capstone
-never looked inside the payoff function, it holds for mixed strategies with no
-further work.
+The theorem never looked inside the payoff function, so it holds for mixed
+strategies with no further work. The same is true of the capstone in
+[chapter 6](../tutorial/prisoners-dilemma/06-the-capstone.md) of the Prisoner's
+Dilemma tutorial.
 
-The file needs `import GameTheory.Capstone` for this to work. Without it the
-error does not mention imports:
+The file needs `import LeanGT.HowTo.ESS` for this to work. Without it the error
+does not mention imports:
 
 ```
-error: GameTheory/HowTo/MixedPayoff.lean:22:9: Invalid field `isSymmetricNash`: The environment does not contain `Function.isSymmetricNash`, so it is not possible to project the field `isSymmetricNash` from an expression
+error: LeanGT/HowTo/MixedPayoff.lean:22:9: Invalid field `isSymmetricNash`: The environment does not contain `Function.isSymmetricNash`, so it is not possible to project the field `isSymmetricNash` from an expression
 ```
 
 Lean could not find `IsESS.isSymmetricNash`, unfolded `IsESS` to the `∀`

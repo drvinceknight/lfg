@@ -6,13 +6,10 @@ and the long-run payoffs are averages over its stationary distribution. This
 chapter defines the chain, its stationary distributions and the payoffs, and
 checks one stationary distribution by hand.
 
-Create `GameTheory/PressDyson/Chain.lean`, add it to `GameTheory.lean`, and
-begin:
+Create `LeanGT/PressDyson/Chain.lean` and begin:
 
 ```lean4
-import GameTheory.PressDyson.Strategies
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+import LeanGT.PressDyson.Strategies
 
 open Action
 
@@ -39,7 +36,7 @@ def transition (p q : Strategy) (s t : State) : ℝ :=
 opponent's. This one line is the whole of Press and Dyson's sixteen-entry
 transition matrix. The full formalisation checks it entry by entry against
 their figure; here we take it on trust, since each entry is a product of two
-probabilities and nothing more.
+probabilities.
 
 ## Stationary distributions
 
@@ -50,7 +47,7 @@ v'(t) = \sum_{s} v(s)\, P(s, t).
 \]
 
 With four states we write the sum out in full, which keeps every proof in this
-path down to arithmetic:
+tutorial down to arithmetic:
 
 ```lean4
 /-- The probability of being in state `t` next round, when the current state has
@@ -117,10 +114,10 @@ example : next extortioner allC settled cc = settled cc := by
   norm_num [next, transition, prob, extortioner, allC, settled]
 ```
 
-This is chapter 3 of the first path again: a statement that is arithmetic once
-the definitions are unfolded, and a `norm_num` told which definitions it may
-unfold. The list is long only because every name in it stands between the goal
-and the arithmetic. Unfolded, the goal is
+This is chapter 3 of the Prisoner's Dilemma tutorial again: a statement that is
+arithmetic once the definitions are unfolded, and a `norm_num` told which
+definitions it may unfold. The list is long only because every name in it stands
+between the goal and the arithmetic. Unfolded, the goal is
 \(\tfrac{7}{11} \cdot \tfrac{11}{13} + \tfrac{4}{11} \cdot \tfrac{7}{26} =
 \tfrac{7}{11}\), a sum of four products of which two vanish.
 
@@ -142,10 +139,10 @@ theorem settled_isStationary : IsStationary extortioner allC settled := by
       norm_num [next, transition, prob, extortioner, allC, settled]
 ```
 
-The one new tactic is `refine`. The definition of `IsStationary` is a
-conjunction of three statements, and `refine ⟨?_, ?_, ?_⟩` says that we will
-prove it by proving each part, with every `?_` becoming a goal of its own. The
-three bullets then handle the three goals in order.
+Two tactics are new. The definition of `IsStationary` is a conjunction of three
+statements, and `refine ⟨?_, ?_, ?_⟩` says that we will prove it by proving each
+part, with every `?_` becoming a goal of its own. The three bullets then handle
+the three goals in order.
 
 With the cursor at the end of the `refine` line, the infoview lists the three
 goals, labelled `refine_1` to `refine_3`, one for each part of the definition:
@@ -157,11 +154,12 @@ equation](../../assets/screenshots/vscode-press-dyson-ch2.png)
 
 The second goal, that the weights sum to one, is a single `norm_num`. The first
 and third are statements about every state, and they use only tools from the
-first path. `intro` names an arbitrary state, `rcases` splits it into its two
-actions, as it split a conjunction in the capstone, and `cases a <;> cases b`
-splits each action, giving the four states, exactly as in the first path's
-chapter 4. The third bullet thus produces the four equations of which we
-checked one above, and `<;>` hands each to the same `norm_num`.
+Prisoner's Dilemma tutorial, and one new one. `intro` names an arbitrary state,
+and `rcases s with ⟨a, b⟩` takes the state, a pair, apart into its two actions,
+named `a` and `b`. Then `cases a <;> cases b` splits each action, giving the
+four states, as `cases` did in the Prisoner's Dilemma tutorial's chapter 4. The
+third bullet thus produces the four equations of which we checked one above, and
+`<;>` hands each to the same `norm_num`.
 
 The payoffs follow directly:
 
@@ -173,12 +171,12 @@ theorem settled_scores : scoreX settled = 41 / 11 ∧ scoreY settled = 21 / 11 :
 
 Notice the relation between the two. The extortioner's surplus over mutual
 defection is \(41/11 - 1 = 30/11\), and the cooperator's is
-\(21/11 - 1 = 10/11\): exactly a third. That is not a coincidence of this
-opponent, and chapter 4 proves that it holds against every one.
+\(21/11 - 1 = 10/11\): exactly a third. Chapter 4 proves that the same
+relation holds against every opponent.
 
-## Where we are
+## Where you are
 
-We have the Markov chain of the iterated game, its stationary distributions and
-the long-run payoffs, and we have checked one stationary distribution and its
-payoffs. In chapter 3 we prove the lemma that makes Press and Dyson's theorem
+You have the Markov chain of the iterated game, its stationary distributions and
+the long-run payoffs, and you have checked one stationary distribution and its
+payoffs. In chapter 3 you prove the lemma that makes Press and Dyson's theorem
 easy.

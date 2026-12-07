@@ -44,12 +44,12 @@ computed.
 
 ## Infinitely many strategies
 
-When the strategies are real numbers, such as the probability in a mixed
-strategy, there are no constructors and `cases` does not apply. The named
-strategy is then an arbitrary number, and the proof must work for it
-algebraically, as in [Prove an inequality](prove-an-inequality.md). The
-tutorial's capstone is the extreme case: its strategies are an arbitrary type,
-and the proof uses nothing about them except the definitions.
+When the strategies are real numbers, such as the probability in a mixed strategy,
+there are no constructors and `cases` does not apply. The named strategy is then an
+arbitrary number, and the proof must work for it algebraically, as in [Prove an
+inequality](prove-an-inequality.md). The capstone of the Prisoner's Dilemma tutorial
+is the extreme case: its strategies are an arbitrary type, and the proof uses
+nothing about them except the definitions.
 
 ## Negative statements
 

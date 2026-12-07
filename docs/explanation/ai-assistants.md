@@ -1,9 +1,8 @@
 # AI assistants
 
-Anyone learning Lean today will use an AI assistant at some point, to suggest a
-tactic, find a lemma or explain an error message. These notes do not pretend
-otherwise. In this page we set out what an assistant can be trusted with in
-Lean, what it cannot, and the checks that separate the two.
+Anyone learning Lean today will use an AI assistant at some point, to suggest a tactic,
+find a lemma or explain an error message. In this page we set out what an assistant can
+be trusted with in Lean, what it cannot, and the checks that separate the two.
 
 ## What the kernel guarantees
 
@@ -21,7 +20,7 @@ gap is where an assistant can mislead us without any error appearing.
 ## A repair that proves nothing
 
 Chapter 4 of the [Press and Dyson](../tutorial/press-dyson/04-extortion.md)
-path ends with an experiment: a strategy that is nearly the extortioner, with
+tutorial ends with an experiment: a strategy that is nearly the extortioner, with
 its third probability changed from 7/26 to 1/4, for which the proof of
 extortion fails. Suppose we hand the failing proof to an assistant and ask it
 to make the file compile. Here is one kind of repair that can come back:
@@ -45,10 +44,10 @@ theorem nearly_extorts (q : Strategy) (v : State → ℝ)
 
 The file compiles, and the theorem appears to say that the nearly extortionate
 strategy extorts after all. It says nothing of the kind. The new hypothesis
-`h_dc` claims that the third probability is 7/26, when by definition it is
-1/4. `norm_num` reduces that hypothesis to `False`, and a false hypothesis
-proves any goal, just as `contradiction` closed an impossible case in chapter
-5 of the first path. The theorem is true because it can never be applied.
+`h_dc` claims that the third probability is 7/26, when by definition it is 1/4.
+`norm_num` reduces that hypothesis to `False`, and a false hypothesis proves any
+goal, just as `tempted` did in chapter 5 of the Prisoner's Dilemma tutorial. The
+theorem is true because it can never be applied.
 
 None of the automatic checks objects. `#print axioms` gives the repaired
 theorem exactly the same report as the genuine extortion theorem of chapter 4:
@@ -67,19 +66,18 @@ theorem exactly the same report as the genuine extortion theorem of chapter 4:
 The one clue Lean gives is a warning:
 
 ```
-warning: GameTheory/Assistants.lean:14:5: Variable name `hv` is not explicitly referenced.
+warning: LeanGT/Assistants.lean:14:5: Variable name `hv` is not explicitly referenced.
 ```
 
 The proof never used the hypothesis that the play is stationary. A result
 about long-run payoffs that does not use stationarity should make us suspicious,
 and here the suspicion is justified. As in [Prove an
-inequality](../how-to/prove-an-inequality.md), an unused hypothesis is worth
-reading as mathematics.
+inequality](../how-to/prove-an-inequality.md), an unused hypothesis says
+something about the mathematics.
 
 This is the same lesson as [Definitions and proofs](definitions.md), which
-showed a definition of an ESS that holds of nothing. There the mistake was ours;
-here it is an assistant's. In both cases Lean checks every step and still
-cannot tell us that the statement is empty.
+showed a definition of an ESS that holds of nothing. In both cases Lean checks
+every step and cannot tell us that the statement is empty.
 
 ## Three checks
 
@@ -123,8 +121,7 @@ assistant has simply assumed what it was asked to prove.
 
 The second and third checks are mechanical, and a project can automate them,
 as the Lyu and Li repository discussed in [Nash's existence
-theorem](nash-existence.md) does. The first cannot be automated, which is
-exactly why it is ours.
+theorem](nash-existence.md) does. The first cannot be automated.
 
 ## Where an assistant helps
 
@@ -138,8 +135,8 @@ Lean, here `linear_combination`. It can explain an error message, alongside
 suggestion either compiles or it does not, and the kernel settles which.
 
 An assistant is weakest where these notes put the most effort: deciding what
-the definitions and statements should be. Those decisions are the
-mathematics, and no amount of checking by the kernel makes them for us.
+the definitions and statements should be. The kernel does not check those
+decisions.
 
 ## Learning with an assistant
 

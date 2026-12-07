@@ -3,3 +3,6 @@
 /.venv
 __pycache__/
 .pytest_cache/
+/video/
+.DS_Store
+/1211.0969v3.pdf
